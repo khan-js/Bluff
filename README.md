@@ -12,6 +12,7 @@
   <a href="#features">Features</a> |
   <a href="#project-status">Status</a> |
   <a href="#download">Download</a> |
+  <a href="#antivirus-warnings">Antivirus warnings</a> |
   <a href="#how-to-use">How to use</a> |
   <a href="#how-to-build">How to build</a> |
   <a href="#how-it-works">How it works</a> |
@@ -59,8 +60,55 @@ PC and talks only to your local Discord app.
 Grab `Bluff.exe` from the [Releases](../../releases) page and run it. No install needed.
 
 > [!NOTE]
-> Unsigned PyInstaller executables are sometimes flagged by antivirus software (a false positive). The full source is in
-> this repository, so you can read it, build it yourself, or run it with Python instead.
+> Windows or your antivirus may warn about `Bluff.exe`. This is a known false positive, see
+> [Antivirus warnings](#antivirus-warnings) below for why it happens and how to fix it.
+
+## Antivirus warnings
+
+Sometimes Windows SmartScreen, Microsoft Defender or another antivirus will block or quarantine `Bluff.exe`, or say
+something like *"Windows protected your PC"*, `Trojan:Win32/Wacatac` or `Generic.Malware`. **This is a false positive.**
+
+**Why it happens**
+- Bluff is packaged into a single `.exe` with [PyInstaller](https://pyinstaller.org/). Antivirus tools often distrust
+  PyInstaller files because some malware uses the same packer.
+- The exe is **not code-signed** (certificates cost money), and it's new, so it has no reputation with Microsoft yet.
+- It talks to Discord's local Rich Presence connection, which can look unusual to heuristic scanners.
+
+**Check it's safe**
+- The full source code is in this repository, so you can read exactly what it does. Bluff only changes your own
+  Discord status. It never asks for your Discord password or token.
+- Download only from this repo's [Releases](../../releases) page. Releases are built automatically by GitHub Actions
+  from the public source (see `.github/workflows/build.yml`).
+- Optional: upload the exe to [VirusTotal](https://www.virustotal.com/). A handful of detections out of 70 or more
+  engines, usually with generic names, is typical for PyInstaller apps.
+- Most cautious option: skip the exe and [run from source](#how-to-build) with Python, or build the exe yourself.
+
+**How to fix it (only if you trust the download)**
+
+*SmartScreen says "Windows protected your PC":*
+1. Click **More info**.
+2. Click **Run anyway**.
+
+*Microsoft Defender deleted or blocked the file:*
+1. Open **Windows Security → Virus & threat protection → Protection history**.
+2. Find the `Bluff.exe` entry, click **Actions**, then choose **Restore** (or **Allow on device**).
+3. To stop it happening again: **Virus & threat protection → Manage settings → Exclusions → Add or remove exclusions →
+   Add an exclusion → File**, then pick `Bluff.exe`.
+
+*Browser says the file "isn't commonly downloaded" or blocks the download:*
+1. In Chrome or Edge, open the downloads list, click **⋯ → Keep**, then **Keep anyway**.
+
+*Using a different antivirus:* open its quarantine or history, restore `Bluff.exe`, and add it to the allow list
+(often called "exclusions" or "exceptions").
+
+*Still flagged?* Please report it as a false positive so detections improve over time:
+- Microsoft: [submit a file for analysis](https://www.microsoft.com/wsi/filesubmission) and choose "Incorrectly detected as malware".
+- Other vendors have similar "report a false positive" pages, and you can also open an
+  [issue](../../issues) here so I know which antivirus is affected.
+
+> [!WARNING]
+> Never turn off your antivirus completely. Only allow `Bluff.exe` itself, and only if it came from this repository's
+> Releases page. If you're not comfortable, run it from source instead.
 
 ## How to use
 
